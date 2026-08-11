@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Remover</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Background Remover</h1>
+    <p class="subtitle">Upload a photo, get it back with the background removed.</p>
+
+    <div id="drop-zone" class="drop-zone">
+      <p>Drag & drop an image here, or click to choose one</p>
+      <input type="file" id="file-input" accept="image/*" hidden>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="preview-row">
+      <div class="preview-box">
+        <h3>Original</h3>
+        <img id="original-img" class="preview-img" alt="">
+      </div>
+      <div class="preview-box">
+        <h3>Result</h3>
+        <img id="result-img" class="preview-img checkerboard" alt="">
+      </div>
+    </div>
+
+    <a id="download-link" class="download-btn" style="display:none;" download="no-background.png">
+      Download Result
+    </a>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
